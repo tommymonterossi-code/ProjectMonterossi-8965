@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it" style="background:#0a0a0f">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>T-ScoutID — Scouting Professionale</title>
+    <meta name="description" content="Track players. Write reports. Scout smarter." />
+    <meta name="theme-color" content="#0a0a0f" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="T-ScoutID" />
+    <meta property="og:description" content="Track players. Write reports. Scout smarter." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <!-- Prevent flash: dark bg before React mounts -->
+    <style>
+      html, body, #root { background: #0a0a0f; margin: 0; padding: 0; min-height: 100vh; }
+    </style>
+  </head>
+  <body style="background:#0a0a0f">
+    <div id="root" style="min-height:100vh;background:#07070e">
+      <!-- Inline splash shown before React mounts -->
+      <div id="splash" style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;background:#07070e;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#a3e635,transparent)"></div>
+        <div style="display:flex;align-items:center;gap:10px;position:relative;z-index:10">
+          <svg width="36" height="40" viewBox="0 0 40 44" fill="none">
+            <path d="M20 2L4 8V22C4 31.4 11.2 40.2 20 42C28.8 40.2 36 31.4 36 22V8L20 2Z" fill="#0d0d1a" stroke="#a3e635" stroke-width="1.5"/>
+            <text x="20" y="27" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="14" fill="#a3e635" letter-spacing="-0.5">T</text>
+          </svg>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;letter-spacing:0.12em;color:#f8fafc">T-SCOUT<span style="color:#a3e635">ID</span></span>
+        </div>
+        <div style="width:60px;height:1px;background:#a3e635;opacity:0.5"></div>
+        <div style="width:80px;height:2px;background:#1a1a2e;border-radius:2px;overflow:hidden;position:relative;z-index:10">
+          <div style="height:100%;background:#a3e635;border-radius:2px;width:40%;animation:fmbar 1.2s ease-in-out infinite"></div>
+        </div>
+        <span style="font-family:monospace;font-size:10px;color:#64748b;letter-spacing:0.12em;position:relative;z-index:10">Osservando &#128270;</span>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#a3e635,transparent);opacity:0.5"></div>
+        <style>@keyframes fmbar{0%{transform:translateX(-150%)}100%{transform:translateX(350%)}}</style>
+      </div>
+    </div>
+    <script>
+      // Remove splash once React mounts
+      window.__removeSplash = function() {
+        var el = document.getElementById('splash');
+        if (el) el.remove();
+      };
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function() {});
+        });
+      }
+    </script>
+    <script type="module" src="/src/web/main.tsx"></script>
+  </body>
+</html>
